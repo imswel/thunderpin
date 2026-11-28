@@ -1,0 +1,8 @@
+{
+  "description": { "message": "Garde les messages épinglés en tête de la boîte de réception de Thunderbird." },
+  "pin": { "message": "Épingler" },
+  "unpin": { "message": "Désépingler" },
+  "pinButton": { "message": "Épingler le message" },
+  "pinColumn": { "message": "Messages épinglés en premier" },
+  "saveError": { "message": "Thunderpin n’a pas pu enregistrer la modification. Réessaie." }
+}

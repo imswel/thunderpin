@@ -1,0 +1,8 @@
+{
+  "description": { "message": "Keep pinned messages at the top of Thunderbird's inbox." },
+  "pin": { "message": "Pin" },
+  "unpin": { "message": "Unpin" },
+  "pinButton": { "message": "Pin message" },
+  "pinColumn": { "message": "Pinned messages first" },
+  "saveError": { "message": "Thunderpin could not save the change. Please try again." }
+}

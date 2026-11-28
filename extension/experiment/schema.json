@@ -1,0 +1,66 @@
+[
+  {
+    "namespace": "thunderpin",
+    "types": [
+      {
+        "id": "MessageRef",
+        "type": "object",
+        "properties": {
+          "folder": { "type": "string" },
+          "key": { "type": "integer" },
+          "fingerprint": { "type": "string" }
+        }
+      },
+      {
+        "id": "Mutation",
+        "type": "object",
+        "properties": {
+          "remove": { "type": "array", "items": { "$ref": "MessageRef" } },
+          "add": { "type": "array", "items": { "$ref": "MessageRef" }, "optional": true },
+          "toggle": { "type": "array", "items": { "$ref": "MessageRef" }, "optional": true },
+          "transfers": {
+            "type": "array",
+            "optional": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": { "$ref": "MessageRef" },
+                "to": { "$ref": "MessageRef" }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "setPins",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "pins", "type": "array", "items": { "$ref": "MessageRef" } }]
+      },
+      {
+        "name": "getEligibleMessages",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          { "name": "messageIds", "type": "array", "items": { "type": "integer" } }
+        ]
+      },
+      {
+        "name": "showSaveError",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      }
+    ],
+    "events": [
+      {
+        "name": "onMutation",
+        "type": "function",
+        "parameters": [{ "name": "mutation", "$ref": "Mutation" }]
+      }
+    ]
+  }
+]
